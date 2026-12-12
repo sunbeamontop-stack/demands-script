@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="DEMAND SCRIPT">
+  <title>DEMAND SCRIPT</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen">
+    <div class="loading-content">
+
+      <div class="loading-fire"></div>
+
+      <h1 class="loader-logo">
+        DEMAND <span>SCRIPT</span>
+      </h1>
+
+      <img
+        class="loading-banner"
+        src="banner.png"
+        alt="DEMAND SCRIPT Banner"
+        loading="eager"
+        onerror="this.style.display='none'"
+      >
+
+      <div class="loader-line">
+        <div id="loading-progress"></div>
+      </div>
+
+      <p id="loading-text">CONNECTING...</p>
+
+    </div>
+  </div>
+
+  <!-- BACKGROUND EFFECTS -->
+  <div class="background-effects">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="topbar">
+
+    <a class="logo" href="#" onclick="showHome();return false;">
+      DEMAND <span>SCRIPT</span>
+    </a>
+
+    <div class="header-actions">
+
+      <button
+        id="verifyBtn"
+        class="verify-btn"
+        onclick="loginWithDiscord()"
+      >
+        VERIFY
+      </button>
+
+      <button
+        id="postBtn"
+        class="post-btn hidden"
+        onclick="openPublish()"
+      >
+        + POST SCRIPT
+      </button>
+
+      <span id="roleBadge" class="role-badge hidden">
+        👥 MEMBER
+      </span>
+
+      <button
+        id="settingsBtn"
+        class="icon-btn hidden"
+        onclick="openSettings()"
+      >
+        ⚙
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- VERIFIED MEMBER ROW -->
+    <div id="memberBar" class="member-bar hidden">
+
+      <img
+        id="memberAvatar"
+        src=""
+        alt="Discord profile"
+      >
+
+      <span id="memberName">Discord User</span>
+
+      <span id="memberRole">👥 MEMBER</span>
+
+    </div>
+
+    <!-- HOME PAGE -->
+    <section id="homePage" class="page active">
+
+      <div class="hero">
+        <h1>DEMAND <span>SCRIPT</span></h1>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="search-container">
+
+        <span class="search-icon">⌕</span>
+
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search a script..."
+          oninput="searchScripts()"
+        >
+
+      </div>
+
+      <!-- PUBLIC SCRIPTS -->
+      <div class="section-heading">
+
+        <h2>PUBLIC SCRIPTS</h2>
+
+        <span>NEW UPLOADS</span>
+
+      </div>
+
+      <div id="scriptsList" class="scripts-grid">
+        <div class="empty-state">Loading scripts...</div>
+      </div>
+
+    </section>
+
+    <!-- PUBLISH PAGE -->
+    <section id="publishPage" class="page">
+
+      <div class="page-heading">
+
+        <button class="back-btn" onclick="showHome()">
+          ← BACK
+        </button>
+
+        <h2>POST SCRIPT</h2>
+
+      </div>
+
+      <div class="panel">
+
+        <div class="tabs">
+
+          <button
+            class="tab active"
+            onclick="switchPublishTab('main',this)"
+          >
+            MAIN
+          </button>
+
+          <button
+            class="tab"
+            onclick="switchPublishTab('buttons',this)"
+          >
+            OTHER FEATURES
+          </button>
+
+        </div>
+
+        <!-- MAIN TAB -->
+        <div id="publishMain">
+
+          <label>Script Title</label>
+          <input
+            id="scriptTitle"
+            placeholder="Enter script title"
+          >
+
+          <label>Description / Bio</label>
+          <textarea
+            id="scriptDescription"
+            placeholder="Describe your script..."
+          ></textarea>
+
+          <label>Hashtags</label>
+          <input
+            id="scriptHashtags"
+            placeholder="#roblox #script"
+          >
+
+          <label>Thumbnail Image URL</label>
+          <input
+            id="scriptImage"
+            placeholder="Paste image URL"
+          >
+
+          <div class="thumbnail-preview">
+            <img
+              id="thumbnailPreview"
+              class="hidden"
+              alt="Thumbnail preview"
+            >
+          </div>
+
+          <label>Key Requirement</label>
+
+          <div class="choice-row">
+
+            <label>
+              <input
+                type="radio"
+                name="keyChoice"
+                value="true"
+              >
+              KEY REQUIRED
+            </label>
+
+            <label>
+              <input
+                type="radio"
+                name="keyChoice"
+                value="false"
+                checked
+              >
+              NO KEY
+            </label>
+
+          </div>
+
+          <label>Script Code</label>
+
+          <textarea
+            id="scriptCode"
+            class="code-input"
+            placeholder="Paste your script code..."
+          ></textarea>
+
+          <button
+            class="primary-btn"
+            onclick="publishScript()"
+          >
+            PUBLISH SCRIPT
+          </button>
+
+        </div>
+
+        <!-- OTHER FEATURES TAB -->
+        <div id="publishButtons" class="hidden">
+
+          <p class="muted">
+            Add optional task buttons to your script.
+          </p>
+
+          <div id="taskButtonsList"></div>
+
+          <label>Button Action</label>
+
+          <select id="taskType">
+
+            <option value="roblox_profile">
+              Follow Roblox Account
+            </option>
+
+            <option value="roblox_group">
+              Join Roblox Community
+            </option>
+
+            <option value="youtube_channel">
+              Subscribe to YouTube Channel
+            </option>
+
+            <option value="youtube_video">
+              Watch YouTube Video
+            </option>
+
+            <option value="tiktok_profile">
+              Follow TikTok Account
+            </option>
+
+            <option value="tiktok_video">
+              Like TikTok Video
+            </option>
+
+            <option value="instagram_profile">
+              Follow Instagram Account
+            </option>
+
+            <option value="instagram_post">
+              Like Instagram Post
+            </option>
+
+            <option value="x_profile">
+              Follow X Account
+            </option>
+
+            <option value="x_post">
+              Like X Post
+            </option>
+
+            <option value="discord">
+              Join Discord Server
+            </option>
+
+            <option value="telegram">
+              Join Telegram Channel
+            </option>
+
+            <option value="website">
+              Visit Website
+            </option>
+
+          </select>
+
+          <label>Destination URL</label>
+
+          <input
+            id="taskUrl"
+            placeholder="https://..."
+          >
+
+          <button
+            class="secondary-btn"
+            onclick="addTaskButton()"
+          >
+            + ADD TASK BUTTON
+          </button>
+
+          <p class="muted">
+            External tasks use self-confirmation. The website cannot
+            automatically verify that a person completed them.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCRIPT DETAILS PAGE -->
+    <section id="scriptPage" class="page">
+
+      <button class="back-btn" onclick="showHome()">
+        ← BACK
+      </button>
+
+      <div id="scriptDetails"></div>
+
+    </section>
+
+    <!-- PROFILE PAGE -->
+    <section id="profilePage" class="page">
+
+      <button class="back-btn" onclick="showHome()">
+        ← BACK
+      </button>
+
+      <div class="panel">
+
+        <h2>MY PROFILE</h2>
+
+        <div class="profile-edit">
+
+          <img
+            id="profileAvatar"
+            src=""
+            alt="Profile picture"
+          >
+
+          <h3 id="profileName">Member</h3>
+
+          <span class="member-tag">
+            👥 MEMBER
+          </span>
+
+        </div>
+
+        <label>Nickname</label>
+
+        <input
+          id="nicknameInput"
+          placeholder="Nickname"
+        >
+
+        <label>Bio</label>
+
+        <textarea
+          id="bioInput"
+          placeholder="About you..."
+        ></textarea>
+
+        <label>Language</label>
+
+        <select id="languageInput">
+
+          <option value="en">English</option>
+          <option value="fil">Filipino</option>
+
+        </select>
+
+        <button
+          class="primary-btn"
+          onclick="saveProfile()"
+        >
+          SAVE PROFILE
+        </button>
+
+        <h3>YOUR POSTS</h3>
+
+        <div id="myPosts"></div>
+
+        <button
+          class="secondary-btn"
+          onclick="logout()"
+        >
+          LOG OUT
+        </button>
+
+      </div>
+    </section>
+
+    <!-- SETTINGS PAGE -->
+    <section id="settingsPage" class="page">
+
+      <button class="back-btn" onclick="showHome()">
+        ← BACK
+      </button>
+
+      <div class="panel">
+
+        <h2>SETTINGS</h2>
+
+        <label>Theme</label>
+
+        <select
+          id="themeInput"
+          onchange="changeTheme(this.value)"
+        >
+
+          <option value="red">Red</option>
+          <option value="blue">Blue</option>
+          <option value="purple">Purple</option>
+
+        </select>
+
+        <button
+          class="secondary-btn"
+          onclick="openProfile()"
+        >
+          EDIT PROFILE
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    ALWAYS POSTING 24/7 ® 2026-2027
+  </footer>
+
+  <!-- APP SCRIPT -->
+  <script src="app.js"></script>
+
+</body>
+</html>
